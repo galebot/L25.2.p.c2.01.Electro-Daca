@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Electro Daca</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    #electrodomesticoForm {
+        display: none; 
+        flex-direction: column;
+        align-items: end;
+        width: 300px;
+        border: 3px solid blue;
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 3cap;
+    }
+  </style>
+</head>
+<body>
+  <h2>Electro Daca</h2>
+
+  <section id="electrodomesticoForm" style="display: none;">
+    <h3 style="width: 250px;">Línea <span id="electrodomesticoForm_lblTipo"></span></h3>
+    
+    <label>Código:
+      <input type="number" id="electrodomesticoForm_inCodigo" />
+    </label>
+    
+    <label id="electrodomesticoForm_divInPrecio">Precio Base:
+      <input type="number" id="electrodomesticoForm_inPrecio" />
+    </label>
+
+    <label id="electrodomesticoForm_divInTipo">Tipo (1-3):
+      <input type="number" id="electrodomesticoForm_inTipo" />
+    </label>
+    
+    <div>
+      <button id="electrodomesticoForm_btAceptarLineaBlanca" hidden>Aceptar Línea Blanca</button>
+      <button id="electrodomesticoForm_btAceptarLineaMarron" hidden>Aceptar Línea Marrón</button>
+      <button id="electrodomesticoForm_btCancelar">Cancelar</button>
+    </div>
+  </section>
+
+  <section id="mainForm">
+    <h3>Electrodomésticos procesados</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+               <th>Tipo</th>
+      <th>Precio Base </th>
+             <th>Precio Final </th>
+            <th>Inicial </th>
+      <th>Nro Giros</th>
+          <th>Linea </th>
+      <th>Resta</th>
+             <th>Monto Giro</th>
+      
+ 
+
+        </tr>
+      </thead>
+      <tbody id="mainForm_dataLinea"></tbody>
+    </table>
+
+    <div class="divBotones">
+      <button id="mainForm_btAgregarLineaBlanca">+ Línea Blanca</button>
+      <button id="mainForm_btAgregarLineaMarron">+ Línea Marrón</button>
+    </div>
+
+    <h3>Info de la tienda</h3>
+    <div class="divSalida">
+      <label>Línea con monto más vendido por concepto de pago inicial:
+        <span id="mainForm_lblElectrodomesticoMasVendido"></span>
+      </label>
+    </div>
+  </section>
+
+  <script type="module">
+    import Cl_index from "./dist/Cl_index.js";
+    new Cl_index();
+  </script>
+</body>
+</html>
